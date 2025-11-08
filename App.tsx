@@ -5,6 +5,7 @@ import Dashboard from './components/Dashboard';
 import TopicTracker from './components/TopicTracker';
 import TestTracker from './components/TestTracker';
 import Lectures from './components/Lectures';
+// FIX: Corrected import for Notes component which will be fixed to have a default export.
 import Notes from './components/Notes';
 import Reports from './components/Reports';
 import CoachingLog from './components/CoachingLog';
@@ -15,9 +16,8 @@ import { staticQuotes, achievementDefinitions, initialTopics } from './constants
 import { BookOpenIcon, ChartBarIcon, PlayCircleIcon, HeartIcon as HeartOutlineIcon, HomeIcon, Bars3Icon, XMarkIcon, ArrowRightOnRectangleIcon, DocumentChartBarIcon, BuildingLibraryIcon, Cog6ToothIcon } from '@heroicons/react/24/outline';
 import { onAuthStateChanged, signOut, User as FirebaseUser } from 'firebase/auth';
 import { auth } from './services/firebase';
+import { UserContext } from './contexts/UserContext';
 
-
-export const UserContext = React.createContext<{ user: User | null; updateUser: (updater: Partial<User> | ((prevUser: User) => User), context?: any) => void; }>({ user: null, updateUser: () => {} });
 
 const SettingsModal: React.FC<{
     user: User | null;
